@@ -1,0 +1,12 @@
+{
+  "Version": 1,
+  "Hash": "+VoOYcgVAw4FWogcx69nAX9FsjQjlrYzLYzOwSIYcBc=",
+  "Source": "fastStore.Api",
+  "BasePath": "_content/fastStore.Api",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}

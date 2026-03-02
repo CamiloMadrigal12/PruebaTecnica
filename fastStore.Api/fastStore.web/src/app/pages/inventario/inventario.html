@@ -1,0 +1,54 @@
+<h2>Inventario</h2>
+
+<input
+  type="text"
+  placeholder="Buscar por nombre..."
+  [(ngModel)]="filtro"
+  style="margin-bottom: 10px; padding: 5px; width: 250px;"
+/>
+
+<p *ngIf="cargando">Cargando...</p>
+<p *ngIf="error">{{ error }}</p>
+
+<table
+  *ngIf="!cargando && itemsFiltrados().length > 0"
+  border="1"
+  cellspacing="0"
+  cellpadding="6"
+>
+  <thead>
+    <tr>
+      <th>Id</th>
+      <th>Nombre</th>
+      <th>Categoría</th>
+      <th>Precio</th>
+      <th>Stock</th>
+      <th>Mínimo</th>
+      <th>Acción</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr
+      *ngFor="let p of itemsFiltrados()"
+      [style.background-color]="p.stockActual <= p.stockMinimo ? '#ffcccc' : 'white'"
+    >
+      <td>{{ p.id }}</td>
+      <td>
+        {{ p.nombre }}
+        <span *ngIf="p.stockActual <= p.stockMinimo">  </span>
+      </td>
+      <td>{{ p.categoria }}</td>
+      <td>{{ p.precio }}</td>
+      <td>{{ p.stockActual }}</td>
+      <td>{{ p.stockMinimo }}</td>
+      <td>
+        <button (click)="reponer(p)">Reponer</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<p *ngIf="!cargando && itemsFiltrados().length === 0">
+  No hay datos.
+</p>
